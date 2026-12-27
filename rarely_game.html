@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RARELY — Think different. Score higher.</title>
+<style>
+:root{--bg:#07111f;--panel:#101f33;--panel2:#142943;--cyan:#38d9d0;--blue:#4d8dff;--muted:#9db0c8;--white:#f4f8ff;--line:#263c56}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#173b5d 0%,#07111f 55%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.wrap{max-width:920px;margin:auto;padding:28px 18px 50px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}
+.logo{font-weight:950;letter-spacing:3px;font-size:22px}.logo span{color:var(--cyan)}
+.pill{border:1px solid var(--line);color:var(--muted);padding:8px 12px;border-radius:30px;font-size:12px}
+.hero{text-align:center;margin:36px auto 30px;max-width:680px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(40px,8vw,68px);line-height:1.02;margin:14px 0}.gradient{background:linear-gradient(90deg,#fff,#65e6df);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:16px;line-height:1.6}
+.panel{background:linear-gradient(145deg,rgba(20,41,67,.96),rgba(12,27,45,.98));border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 22px 70px #0005}
+.home-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0}
+.primary{background:linear-gradient(100deg,var(--cyan),#65a9ff);color:#061522;font-weight:900;padding:15px 24px;border-radius:14px;box-shadow:0 8px 26px #38d9d033}
+.secondary{background:#1a304b;color:var(--white);border:1px solid #35506f;padding:14px 22px;border-radius:14px;font-weight:750}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.rule{background:#0c1b2d;border:1px solid var(--line);padding:16px;border-radius:16px;text-align:left}.rule b{display:block;margin-bottom:5px}.rule small{color:var(--muted);line-height:1.45}
+.game{display:none}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px;margin-bottom:18px}
+.progress{height:7px;background:#07111f;border-radius:20px;overflow:hidden;margin-bottom:24px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s}
+.question{font-size:clamp(25px,5vw,38px);font-weight:850;line-height:1.2;margin:18px 0 22px}
+.answer-row{display:flex;gap:10px}.answer-row input{flex:1;min-width:0;background:#081728;border:1px solid #35506f;color:white;border-radius:13px;padding:16px;font-size:17px;outline:none}.answer-row input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #38d9d01c}
+.timerline{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:22px 0 8px}.timer{font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums}.feedback{min-height:60px;margin-top:18px;color:var(--muted);line-height:1.5}
+.scoreline{display:flex;gap:10px;align-items:center}.scorebox{background:#0a1a2b;border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--muted)}.scorebox strong{color:white}
+.result{text-align:center;display:none}.bigscore{font-size:64px;font-weight:950;color:var(--cyan);margin:12px 0}.result p{color:var(--muted)}
+.breakdown{margin:24px 0;text-align:left}.breakrow{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid var(--line);gap:15px}.breakrow span:last-child{color:var(--cyan);font-weight:800}
+.note{font-size:12px;color:#8196b1;text-align:center;margin-top:25px;line-height:1.5}
+@media(max-width:620px){header{margin-bottom:25px}.rules{grid-template-columns:1fr}.answer-row{flex-direction:column}.answer-row button{width:100%}.panel{border-radius:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">RARE<span>LY</span></div><div class="pill">BETA · DAILY THINKING GAME</div></header>
+<section id="home">
+  <div class="hero"><div class="eyebrow">Think different. Score higher.</div><h1>Can you think of the <span class="gradient">rarest</span> answer?</h1><p class="sub">Seven questions. Your own answers. The more unexpected your answer, the more points you can earn.</p></div>
+  <div class="panel">
+    <div style="text-align:center"><div class="eyebrow">How to play</div><h2 style="margin:8px 0">Avoid the obvious.</h2><p class="sub" style="margin:0">Type an answer that fits the prompt. Unusual valid answers earn more points.</p>
+    <div class="home-actions"><button class="primary" onclick="startGame(false)">Play 7 rounds →</button><button class="secondary" onclick="startGame(true)">Practice mode</button></div></div>
+    <div class="rules">
+      <div class="rule"><b>01 · Read</b><small>Get a random open-ended question.</small></div>
+      <div class="rule"><b>02 · Answer</b><small>You have 25 seconds to think of something original.</small></div>
+      <div class="rule"><b>03 · Score</b><small>Earn up to 100 points for a rare answer.</small></div>
+    </div>
+  </div>
+  <p class="note">This is a playable demo. Rarity is estimated from a built-in answer list, not live global player statistics.</p>
+</section>
+
+<section id="game" class="game">
+  <div class="topline"><span id="roundLabel">ROUND 1 OF 7</span><div class="scoreline"><div class="scorebox">SCORE <strong id="score">0</strong></div><div class="scorebox">BEST <strong id="best">0</strong></div></div></div>
+  <div class="progress"><div id="progress"></div></div>
+  <div class="panel">
+    <div class="eyebrow" id="category">GEOGRAPHY</div>
+    <div class="question" id="question">Name a country that...</div>
+    <div class="answer-row"><input id="answer" maxlength="60" placeholder="Type your answer..." autocomplete="off"><button class="primary" id="submit" onclick="submitAnswer()">Lock it in</button></div>
+    <div class="timerline"><span>TIME LEFT</span><span class="timer" id="timer">25s</span></div>
+    <div class="progress" style="margin:0;height:5px"><div id="timebar"></div></div>
+    <div class="feedback" id="feedback">Think beyond the obvious answers.</div>
+  </div>
+</section>
+
+<section id="result" class="panel result">
+  <div class="eyebrow">ROUND COMPLETE</div><h2 style="font-size:30px;margin:10px 0">That's your score.</h2><div class="bigscore" id="finalScore">0</div><p id="resultMessage">Nice thinking.</p>
+  <div class="breakdown" id="breakdown"></div>
+  <div class="home-actions"><button class="primary" onclick="startGame(false)">Play again →</button><button class="secondary" onclick="showHome()">Home</button></div>
+</section>
+</div>
+<script>
+const questions=[
+ {c:"GEOGRAPHY",q:"Name a country that is not in Europe.",a:["japan","brazil","canada","kenya","peru","bhutan","lesotho","tuvalu","suriname","vanuatu","mongolia","madagascar","laos","uruguay","namibia","kyrgyzstan","comoros"],rare:["tuvalu","vanuatu","comoros","lesotho","suriname","kyrgyzstan","bhutan"],common:["japan","brazil","canada","kenya","peru","mexico","china","india","australia"]},
+ {c:"ANIMALS",q:"Name an animal that lives in the ocean.",a:["dolphin","shark","whale","octopus","jellyfish","narwhal","dugong","mola mola","coelacanth","sea cucumber","nautilus","blue-ringed octopus","oarfish","goblin shark"],rare:["mola mola","coelacanth","sea cucumber","nautilus","oarfish","goblin shark","dugong"],common:["dolphin","shark","whale","octopus","jellyfish"]},
+ {c:"FOOD",q:"Name a food that is usually eaten for breakfast.",a:["cereal","eggs","toast","pancakes","porridge","shakshuka","congee","arepa","menemen","kippers","idli","miso soup","huevos rancheros"],rare:["shakshuka","congee","menemen","kippers","idli","miso soup","arepa"],common:["cereal","eggs","toast","pancakes","porridge"]},
+ {c:"SPORTS",q:"Name a sport played with a ball.",a:["football","basketball","tennis","volleyball","golf","handball","water polo"," sepak takraw","jai alai","bossaball","fistball","polo"],rare:["sepak takraw","jai alai","bossaball","fistball","polo"],common:["football","basketball","tennis","volleyball","golf","handball"]},
+ {c:"NATURE",q:"Name something you might find in a rainforest.",a:["monkey","snake","parrot","orchid","sloth","okapi","rafflesia","poison dart frog","kapok tree","tarsier","leafcutter ant","bromeliad"],rare:["okapi","rafflesia","tarsier","kapok tree","bromeliad"],common:["monkey","snake","parrot","orchid","sloth"]},
+ {c:"ENTERTAINMENT",q:"Name a fictional character with a special ability.",a:["superman","spiderman","batman","harry potter","elsa","wolverine","storm","raven","eleven","mob","saitama","mysterio","doctor strange"],rare:["raven","mob","saitama","mysterio","storm"],common:["superman","spiderman","batman","harry potter","elsa"]},
+ {c:"EVERYDAY LIFE",q:"Name something people often collect.",a:["stamps","coins","cards","sneakers","vinyl records","snow globes","thimbles","rocks","antique keys","fountain pens","pokemon cards","matchbooks","postcards"],rare:["thimbles","antique keys","matchbooks","snow globes","fountain pens"],common:["stamps","coins","cards","sneakers","rocks","postcards"]}
+];
+let round=0,score=0,practice=false,remaining=25,tick=null,results=[],current=null,locked=false;
+const $=id=>document.getElementById(id);
+function startGame(isPractice){practice=isPractice;round=0;score=0;results=[];$("home").style.display="none";$("result").style.display="none";$("game").style.display="block";$("score").textContent="0";$("best").textContent=localStorage.getItem("rarelyBest")||"0";nextQuestion();}
+function nextQuestion(){
+ if(!practice&&round>=7){finish();return}
+ current=questions[Math.floor(Math.random()*questions.length)];remaining=25;locked=false;
+ $("roundLabel").textContent=practice?"PRACTICE · ROUND "+(round+1):"ROUND "+(round+1)+" OF 7";
+ $("progress").style.width=(practice?0:round/7*100)+"%";$("category").textContent=current.c;$("question").textContent=current.q;
+ $("answer").value="";$("answer").disabled=false;$("submit").disabled=false;$("feedback").textContent="Think beyond the obvious answers.";$("timer").textContent="25s";$("timebar").style.width="100%";$("answer").focus();
+ clearInterval(tick);tick=setInterval(()=>{remaining--;$("timer").textContent=remaining+"s";$("timebar").style.width=(remaining/25*100)+"%";if(remaining<=0)submitAnswer(true)},1000);
+}
+function scoreAnswer(value){
+ let v=value.toLowerCase().trim();
+ if(current.rare.includes(v))return 100;
+ if(current.common.includes(v))return 25;
+ if(current.a.includes(v))return 65;
+ // Accept plausible typed answers with a modest score; this demo cannot verify every answer.
+ return 45;
+}
+function submitAnswer(timeout=false){
+ if(locked)return;let value=$("answer").value.trim();if(!value&&!timeout){$("feedback").textContent="Type an answer first.";return}
+ locked=true;clearInterval(tick);$("answer").disabled=true;$("submit").disabled=true;
+ let points=value?scoreAnswer(value):0;score+=points;round++;results.push({q:current.q,a:value||"No answer",p:points});
+ $("score").textContent=score;
+ let label=points>=100?"Extremely rare!":points>=65?"Uncommon answer!":points>=45?"Answer submitted!":points>0?"A popular answer.":"Time's up!";
+ $("feedback").innerHTML="<strong style='color:var(--cyan)'>"+label+"</strong> You earned <strong>"+points+" points</strong>.";
+ $("feedback").innerHTML+="<br><span style='font-size:12px'>"+(points===25?"Try a less obvious answer next time.":points===100?"Excellent pick.": "Keep searching for surprising answers.")+"</span>";
+ setTimeout(()=>{if(practice){nextQuestion()}else nextQuestion()},1600);
+}
+function finish(){
+ $("game").style.display="none";$("result").style.display="block";$("finalScore").textContent=score+"/700";
+ let best=Math.max(score,Number(localStorage.getItem("rarelyBest")||0));localStorage.setItem("rarelyBest",best);$("resultMessage").textContent=score>=500?"Outstanding. You think outside the box.":score>=300?"Solid thinking. Can you find rarer answers?":"Good start. The trick is to avoid the obvious.";
+ $("breakdown").innerHTML=results.map((r,i)=>`<div class="breakrow"><div><strong>${i+1}. ${escapeHtml(r.q)}</strong><br><small style="color:var(--muted)">${escapeHtml(r.a)}</small></div><span>+${r.p}</span></div>`).join("");
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showHome(){clearInterval(tick);$("game").style.display="none";$("result").style.display="none";$("home").style.display="block"}
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submitAnswer()});
+</script>
+</body></html>
